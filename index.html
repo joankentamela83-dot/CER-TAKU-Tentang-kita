@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Game Kartu Pertanyaan</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffffff;
+            font-family: Arial, sans-serif;
+        }
+
+        .card {
+            width: 450px;
+            padding: 30px;
+            background-color: #1e88e5;
+            color: white;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+        }
+
+        .question {
+            font-size: 17px;
+            line-height: 1.6;
+            min-height: 90px;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 10px 22px;
+            border: none;
+            border-radius: 8px;
+            background-color: #ffffff;
+            color: #1e88e5;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #e3f2fd;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Kartu Pertanyaan</h2>
+        <div class="question" id="questionText">Memuat pertanyaan...</div>
+        <button onclick="nextQuestion()">Acak Pertanyaan</button>
+    </div>
+
+    <script>
+        const questions = [
+            "Pernah takut jatuh cinta ga?",
+            "Penyanyi favorit kamu? Dan alasan kenapa kamu suka lagunya?",
+            "Beban pikiran apa yang ada di pikiranmu belakangan ini?",
+            "Jika suatu saat kamu ditinggalkan orang yang kamu sayang, hal apa yang kamu lakukan untuk bangkit?",
+            "Ceritakan soal keluargamu?",
+            "Hal apa yang membuatmu jatuh cinta?",
+            "Tipe kamu yang seperti apa?",
+            "Jika suatu saat kamu tiba-tiba meninggal, siapa orang pertama yang kamu hantui di antara pemain ini?",
+            "Kamu suka dikasih hadiah apa sih?",
+            "Siapa orang yang sedang kamu taksir?",
+            "Jika bisa bercerita 5 menit saja dengan orang yang sudah tidak ada, apa yang kamu ceritakan dan kepada siapa?",
+            "Bagaimana masa kecilmu?",
+            "Pengalaman hebat yang kamu gapai selama hidup?",
+            "Siapa pemain yang paling ngeselin? Kenapa?",
+            "Rekomendasi lagu atau film buat pemain lain",
+            "Jika terlahir lagi di isekai, kamu mau jadi apa?",
+            "Kapan terakhir kamu menangis?",
+            "Berikan satu lelucon lucu",
+            "Gombalin salah satu pemain!",
+            "Makanan atau minuman favorit kamu",
+            "Siapa pacar pertamamu? Dan kenapa putus?",
+            "Pembelajaran dari hubungan sebelumnya",
+            "Love language kamu apa?",
+            "Harapanmu untuk setiap pemain",
+            "Siapa orang pertama yang kamu hubungi ketika sedang sedih?",
+            "Tahun terberatmu kapan? Boleh ceritakan?",
+            "Hal apa yang bikin kamu salting?",
+            "Siapa orang yang pengen kamu pukul?",
+            "Pengalaman terkocak yang pernah kamu lakukan",
+            "Opini kamu soal takut untuk jatuh cinta",
+            "Opini kamu soal cinta pada pandangan pertama",
+            "Pernah punya HTS berapa banyak?",
+            "Momen PDKT yang paling bikin ilfil",
+            "Berikan satu ciri khas setiap pemain",
+            "Apa yang ingin kamu sampaikan ke dirimu di masa lalu?"
+        ];
+
+        let usedQuestions = [];
+
+        function getRandomQuestion() {
+            if (usedQuestions.length === questions.length) {
+                usedQuestions = [];
+            }
+
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * questions.length);
+            } while (usedQuestions.includes(randomIndex));
+
+            usedQuestions.push(randomIndex);
+            return questions[randomIndex];
+        }
+
+        function nextQuestion() {
+            document.getElementById("questionText").innerText = getRandomQuestion();
+        }
+
+        window.onload = nextQuestion;
+    </script>
+
+</body>
+</html>
